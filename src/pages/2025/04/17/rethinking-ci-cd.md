@@ -116,7 +116,7 @@ it.
 
 ## Postscript: Additional questions
 
-_Ferris Bueller: "You're still here?"_
+![Ferris Bueller: "You're still here?"](/rethinking-ci-cd/img/ferris-bueller-youre-still-here.png)
 
 Here are answers to common follow-up questions:
 

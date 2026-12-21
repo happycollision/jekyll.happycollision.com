@@ -13,17 +13,22 @@ const versions =
       <img class="icon" src="/nailbiter/icon.png" alt="" width="112" height="112" />
       <div>
         <h1>Nail Biter</h1>
-        <p class="tagline">Your Claude and ChatGPT limits, at a glance.</p>
+        <p class="tagline">Your AI model limits, at a glance.</p>
       </div>
     </header>
 
     <p>
-      A small Mac widget that shows how much of your Claude and ChatGPT plan
-      limits you have used, for as many accounts as you have. Each limit is a
-      straight gauge with a tick for where you should be by now, so you can see
-      at a glance whether you are ahead of pace or have room to spare. It can
-      sit on your desktop, float above every window, or pop up only while you
-      hold a key.
+      A small Mac widget that shows how much of your AI plan limits you have
+      used, for as many accounts as you have. Claude and ChatGPT are built in.
+      Each limit is a straight gauge with a tick for where you should be by
+      now, so you can see at a glance whether you are ahead of pace or have
+      room to spare. It can sit on your desktop, float above every window, or
+      pop up only while you hold a key.
+    </p>
+    <p>
+      It isn't only for AI. Any other limit that fills up can get a bar too,
+      such as API credits, a team budget, or disk space, as long as a script
+      can read it.
     </p>
 
     <p class="download">
@@ -56,6 +61,32 @@ const versions =
       </figure>
     </div>
 
+    <h2>The face keeps score</h2>
+    <p>
+      The face in the menu bar reacts to whichever bar is in the most trouble,
+      so you can hide the widget and still know when to slow down.
+    </p>
+    <div class="faces">
+      {
+        [
+          ["calm", "Under pace on every bar."],
+          ["uneasy", "Claude's weekly bar is a little ahead of pace."],
+          ["grimacing", "Claude's session is more than three-quarters used."],
+          ["dead", "Claude's session is almost used up."],
+        ].map(([mood, caption]) => (
+          <figure>
+            <img
+              src={`/nailbiter/face-${mood}.png`}
+              width="285"
+              height="235"
+              alt={`The menu bar showing the ${mood} face, above the compact widget. ${caption}`}
+            />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
     <h2>Install</h2>
     <ol>
       <li>Unzip the download and drag <strong>Nail Biter</strong> into your Applications folder.</li>
@@ -74,8 +105,8 @@ const versions =
         alt="The menu bar face with its menu open: show widget, compact, a checkbox per account, placement, refresh, and settings"
       />
       <figcaption>
-        The menu bar face looks more worried the closer you get to a limit. Its
-        menu shows or hides each account.
+        Click the face for its menu: show or hide the widget and each account,
+        switch to compact, or choose where the widget sits.
       </figcaption>
     </figure>
 
@@ -97,8 +128,11 @@ const versions =
         own folder.
       </li>
       <li>
-        <strong>Anything else:</strong> point an entry at your own script and
-        have it print a small JSON report. Settings has examples and the format.
+        <strong>Anything else that fills up:</strong> point an entry at your own
+        script and have it print a small JSON report, or let another tool write
+        the report file. The report sets the bar, its label, and its pace, or
+        leaves out the pace for a reading like disk space. Settings has
+        examples and the format.
       </li>
     </ul>
 
@@ -214,6 +248,26 @@ const versions =
     color: #666;
     margin-top: 0.4em;
     max-width: 346px;
+  }
+  .faces {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 285px));
+    gap: 8px 24px;
+    margin: 1em 0 1.5em;
+  }
+  .faces figure {
+    margin: 0;
+  }
+  .faces figcaption {
+    margin-bottom: 0.8em;
+  }
+  @media (max-width: 480px) {
+    .faces {
+      grid-template-columns: minmax(0, 285px);
+    }
+  }
+  .nailbiter > p:not(.download) {
+    margin: 0 0 1em;
   }
   .side {
     display: flex;

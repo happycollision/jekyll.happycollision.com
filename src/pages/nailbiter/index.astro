@@ -1,0 +1,232 @@
+---
+import Layout from "$layouts/Layout.astro"
+
+const download =
+  "https://github.com/happycollision/jekyll.happycollision.com/releases/latest/download/Nail-Biter.zip"
+const versions =
+  "https://github.com/happycollision/jekyll.happycollision.com/releases?q=nailbiter"
+---
+
+<Layout title="Nail Biter · Happy Collision">
+  <div class="nailbiter">
+    <header class="intro">
+      <img class="icon" src="/nailbiter/icon.png" alt="" width="112" height="112" />
+      <div>
+        <h1>Nail Biter</h1>
+        <p class="tagline">Your Claude and ChatGPT limits, at a glance.</p>
+      </div>
+    </header>
+
+    <p>
+      A small Mac widget that shows how much of your Claude and ChatGPT plan
+      limits you have used, for as many accounts as you have. Each limit is a
+      straight gauge with a tick for where you should be by now, so you can see
+      at a glance whether you are ahead of pace or have room to spare. It can
+      sit on your desktop, float above every window, or pop up only while you
+      hold a key.
+    </p>
+
+    <p class="download">
+      <a class="button" href={download}>Download Nail Biter</a>
+      <br />
+      <span class="post-meta">
+        Free. macOS 14 or later, Apple silicon or Intel. Signed and notarized.
+        <a href={versions}>All versions</a>
+      </span>
+    </p>
+
+    <div class="shots">
+      <figure>
+        <img
+          src="/nailbiter/widget.png"
+          width="346"
+          height="644"
+          alt="The Nail Biter widget showing gauges for two Claude accounts, ChatGPT Pro, and Amp, each with how much is used, when it resets, and how far ahead of or under pace it is"
+        />
+        <figcaption>The full widget. The tick on each bar is where you should be by now.</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="/nailbiter/compact.png"
+          width="256"
+          height="237"
+          alt="The compact widget: just the bars, each tagged 5H, W, or F, under each account's name"
+        />
+        <figcaption>Compact mode. Click the widget to switch.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Install</h2>
+    <ol>
+      <li>Unzip the download and drag <strong>Nail Biter</strong> into your Applications folder.</li>
+      <li>
+        Open it. A face appears in the menu bar, and Settings opens with a
+        checklist of anything left to set up.
+      </li>
+      <li>Turn on <strong>Open at login</strong> in that checklist if you want it running all the time.</li>
+    </ol>
+
+    <figure class="side">
+      <img
+        src="/nailbiter/menu.png"
+        width="230"
+        height="344"
+        alt="The menu bar face with its menu open: show widget, compact, a checkbox per account, placement, refresh, and settings"
+      />
+      <figcaption>
+        The menu bar face looks more worried the closer you get to a limit. Its
+        menu shows or hides each account.
+      </figcaption>
+    </figure>
+
+    <h2>What it reads</h2>
+    <ul>
+      <li>
+        <strong>Claude:</strong> needs Claude Code signed in to your plan. Nail
+        Biter asks Claude Code for <code>/usage</code> every few minutes, which
+        sends nothing to the model and uses none of your limits. It never reads
+        your Claude login itself.
+      </li>
+      <li>
+        <strong>ChatGPT:</strong> needs Codex signed in with your ChatGPT
+        account. Nail Biter reads the limits Codex shows in <code>/status</code>.
+      </li>
+      <li>
+        <strong>More than one account:</strong> click <strong>+</strong> in
+        Settings and it walks you through signing a second account in to its
+        own folder.
+      </li>
+      <li>
+        <strong>Anything else:</strong> point an entry at your own script and
+        have it print a small JSON report. Settings has examples and the format.
+      </li>
+    </ul>
+
+    <figure>
+      <img
+        class="wide"
+        src="/nailbiter/settings.png"
+        width="600"
+        height="636"
+        alt="Nail Biter Settings with a second Claude account selected, showing the Terminal command to sign it in to its own folder and a shell alias to use it later"
+      />
+      <figcaption>Settings gives each account the exact commands to sign it in.</figcaption>
+    </figure>
+
+    <h2>Updating</h2>
+    <p>
+      Download again from this page and replace the copy in Applications. Your
+      settings stay where they are.
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .nailbiter {
+    padding: 10px 0 40px;
+  }
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1em;
+  }
+  .icon {
+    flex: none;
+  }
+  h1 {
+    font-size: 2.4em;
+    font-weight: 600;
+    line-height: 1.1;
+    margin: 0;
+  }
+  .tagline {
+    margin: 0.2em 0 0;
+    color: #555;
+    font-size: 1.15em;
+  }
+  h2 {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin: 1.5em 0 0.5em;
+  }
+  .download {
+    margin: 1.5em 0 2em;
+  }
+  .download a {
+    color: #2a7ae2;
+    text-decoration: underline;
+  }
+  .download .button {
+    display: inline-block;
+    padding: 0.6em 1.2em;
+    border-radius: 6px;
+    background: #2a7ae2;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .download .button:hover {
+    background: #1756a9;
+  }
+  ol,
+  ul {
+    margin-left: 1.5em;
+  }
+  ol {
+    list-style: decimal;
+  }
+  ul {
+    list-style: disc;
+  }
+  li {
+    margin-bottom: 0.5em;
+  }
+  code {
+    font-size: 0.9em;
+    padding: 0 0.2em;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+  }
+  .shots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+    margin: 1.5em 0;
+  }
+  .shots figure {
+    flex: 0 1 auto;
+  }
+  figure {
+    margin: 1.5em 0;
+  }
+  figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  figure img.wide {
+    width: 600px;
+  }
+  figcaption {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 0.4em;
+    max-width: 346px;
+  }
+  .side {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .side figcaption {
+    max-width: 280px;
+  }
+  @media (max-width: 600px) {
+    .side {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

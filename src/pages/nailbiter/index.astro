@@ -63,16 +63,18 @@ const versions =
 
     <h2>The face keeps score</h2>
     <p>
-      The face in the menu bar reacts to whichever bar is in the most trouble,
-      so you can hide the widget and still know when to slow down.
+      The face in the menu bar and the color of each bar show how much you'd
+      have to slow down to make a limit last until it resets. The face follows
+      whichever bar is in the most trouble, so you can hide the widget and
+      still know when to ease off.
     </p>
     <div class="faces">
       {
         [
-          ["calm", "Under pace on every bar."],
-          ["uneasy", "Claude's weekly bar is a little ahead of pace."],
-          ["grimacing", "Claude's session is more than three-quarters used."],
-          ["dead", "Claude's session is almost used up."],
+          ["calm", "Every bar can keep its normal pace."],
+          ["uneasy", "Claude's weekly limit needs you to slow to under three-quarters of your normal pace."],
+          ["grimacing", "Claude's session needs you to slow to under half of your normal pace."],
+          ["dead", "Claude's session limit is used up."],
         ].map(([mood, caption]) => (
           <figure>
             <img

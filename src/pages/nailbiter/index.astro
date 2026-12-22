@@ -61,27 +61,27 @@ const versions =
       </figure>
     </div>
 
-    <h2>The face keeps score</h2>
+    <h2>Colors tell you when to slow down</h2>
     <p>
-      The face in the menu bar and the color of each bar show how much you'd
-      have to slow down to make a limit last until it resets. The face follows
-      whichever bar is in the most trouble, so you can hide the widget and
-      still know when to ease off.
+      Each bar's color shows how much you'd have to slow down to make that
+      limit last until it resets. Green means you can keep your normal pace.
+      Orange means you'd have to drop below three-quarters of it, and red means
+      below half, or that the limit is used up.
     </p>
     <div class="faces">
       {
         [
-          ["calm", "Every bar can keep its normal pace."],
-          ["uneasy", "Claude's weekly limit needs you to slow to under three-quarters of your normal pace."],
-          ["grimacing", "Claude's session needs you to slow to under half of your normal pace."],
-          ["dead", "Claude's session limit is used up."],
+          ["calm", "All green: every limit can keep its normal pace."],
+          ["uneasy", "Orange: Claude's weekly limit needs you under three-quarters of your normal pace."],
+          ["grimacing", "Red: Claude's session needs you under half of your normal pace."],
+          ["dead", "Red and full: Claude's session limit is used up."],
         ].map(([mood, caption]) => (
           <figure>
             <img
               src={`/nailbiter/face-${mood}.png`}
               width="285"
               height="235"
-              alt={`The menu bar showing the ${mood} face, above the compact widget. ${caption}`}
+              alt={`The compact widget pinned below the menu bar. ${caption}`}
             />
             <figcaption>{caption}</figcaption>
           </figure>
@@ -93,7 +93,7 @@ const versions =
     <ol>
       <li>Unzip the download and drag <strong>Nail Biter</strong> into your Applications folder.</li>
       <li>
-        Open it. A face appears in the menu bar, and Settings opens with a
+        Open it. An icon appears in the menu bar, and Settings opens with a
         checklist of anything left to set up.
       </li>
       <li>Turn on <strong>Open at login</strong> in that checklist if you want it running all the time.</li>
@@ -104,10 +104,10 @@ const versions =
         src="/nailbiter/menu.png"
         width="230"
         height="344"
-        alt="The menu bar face with its menu open: show widget, compact, a checkbox per account, placement, refresh, and settings"
+        alt="The Nail Biter menu bar icon with its menu open: show widget, compact, a checkbox per account, placement, refresh, and settings"
       />
       <figcaption>
-        Click the face for its menu: show or hide the widget and each account,
+        Click the menu bar icon for its menu: show or hide the widget and each account,
         switch to compact, or choose where the widget sits.
       </figcaption>
     </figure>

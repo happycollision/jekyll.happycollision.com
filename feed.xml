@@ -758,4 +758,116 @@ moving the dependencies needed to boot your app into a file external to the
 and you can write a bit of JavaScript to decide which app to load altogether.&lt;/p&gt;
 &lt;p&gt;Have you ever seen anyone else use this technique before? I’d love to know.&lt;/p&gt;
 &lt;p&gt;In any case, if these ideas are useful to you, please run with them! Let me know
-what works for you and what you needed to change.&lt;/p&gt;</content:encoded></item></channel></rss>
+what works for you and what you needed to change.&lt;/p&gt;</content:encoded></item><item><title>On-Demand Deployment</title><link>https://happycollision.com/2025/04/17/rethinking-ci-cd/</link><guid>https://happycollision.com/2025/04/17/rethinking-ci-cd/</guid><pubDate>Thu, 17 Apr 2025 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;&lt;em&gt;Originally published on the
+&lt;a href=&quot;https://www.trillianthealth.com/tech-blog/on-demand-deployment-does-ci-cd-stop-bugs-or-block-development&quot;&gt;Trilliant Health tech blog&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The moment I mention to other developers that we build and deploy our production
+frontend directly from our development machines, I can see in their eyes that
+they are deciding whether I am joking or crazy. Why give up the safety and
+consistency of clean deployments from the cloud!? But after four years of
+&lt;em&gt;actually using&lt;/em&gt; this approach, I’m convinced that thoughtfully automated local
+deployments can rival the safety and efficiency of typical CI/CD pipelines.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Comic by Don Denton&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The term “Continuous Integration and Continuous Deployment” (CI/CD) varies in
+meaning from person to person. So let’s focus on a specific definition:
+automatic testing and deployment triggered by code changes. In many cases, this
+means using GitHub Actions to run tests and deploy code when changes land in the
+&lt;code&gt;main&lt;/code&gt; branch.&lt;/p&gt;
+&lt;p&gt;CI/CD pipelines often follow this pattern:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Run all tests when a Pull Request opens. Block merging if tests fail.&lt;/li&gt;
+&lt;li&gt;Run tests again on &lt;code&gt;main&lt;/code&gt; after merge. Block deployment if tests fail.&lt;/li&gt;
+&lt;li&gt;Deploy automatically once all tests pass on &lt;code&gt;main&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;(You can cut out step 2 – we do – by using some branch protection rules. More on
+that later.)&lt;/p&gt;
+&lt;p&gt;While this approach ensures consistent, well-tested deployments, it falls short
+in urgent situations. Consider a critical bug discovered in production: How long
+do your tests take to run? Why wait for a complete test suite after a one-line
+fix? Even worse, why run tests if you are rolling back to a previously verified
+state?&lt;/p&gt;
+&lt;p&gt;But that’s just the tests. What does “deployment” entail in CI/CD? Often it is
+rebuilding the entire state of the machine from scratch, sometimes waiting for
+lots of downloads and installs.&lt;/p&gt;
+&lt;p&gt;This leads to my main point: The most effective CI/CD removes the “Deployment”
+component entirely.&lt;/p&gt;
+&lt;h2&gt;CI: Where only the checks are automatic&lt;/h2&gt;
+&lt;p&gt;Conceptually, CI should be simple. This is what ours looks like:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Validate all checks on Pull Request before allowing merge.&lt;/li&gt;
+&lt;li&gt;(There is no step 2.)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Our CI remains simple because we leverage GitHub’s branch protection features.
+By requiring PRs to be up to date with the &lt;code&gt;main&lt;/code&gt; branch before merging, we
+guarantee that merged code has passed all checks against the current state of
+the codebase. This eliminates the need for post-merge testing – the code in
+&lt;code&gt;main&lt;/code&gt; will be &lt;em&gt;identical&lt;/em&gt; to what we just tested in the PR once it’s merged.&lt;/p&gt;
+&lt;p&gt;Since all code at the tip of the &lt;code&gt;main&lt;/code&gt; branch is tested, we know that &lt;code&gt;main&lt;/code&gt; is
+safe to deploy. But “safe” does not inherently mean “ready.” So we do not
+trigger any automatic deployment after a merge succeeds.&lt;/p&gt;
+&lt;h2&gt;Deployments: Always automated, never automatic&lt;/h2&gt;
+&lt;p&gt;Separating deployments from CI opens up crucial flexibility. When you can deploy
+any branch at any time, you gain powerful options for handling unexpected
+issues. Manual deployment triggers, when properly automated, are just as
+reliable as CI/CD-initiated deployments – but with added control.&lt;/p&gt;
+&lt;p&gt;At Trilliant Health, our frontend team has spent four years deploying our SPA
+directly from developer machines. Rather than building some portion of
+deployment logic directly inside complex GitHub Actions workflows, we invested
+in creating a streamlined CLI tool which contains &lt;em&gt;all&lt;/em&gt; the deployment logic.
+This makes deployments automated but not automatic – a crucial distinction.&lt;/p&gt;
+&lt;p&gt;This approach has proven its worth during critical incidents. In the rare cases
+where we’ve shipped showstopping bugs in the frontend (twice in four years),
+we’ve reverted them within five minutes of discovery. We could move that fast
+because we didn’t have to create a branch, push to GitHub, open a Pull Request,
+wait for a review, wait for tests to pass in CI, click merge, wait for more
+tests and then wait for an underpowered runner to install all the dependencies
+from scratch, build and – finally – deploy our application.&lt;/p&gt;
+&lt;p&gt;Instead, we checked out the previously deployed commit, typed a single CLI
+command and waited for the build and deploy to complete.&lt;/p&gt;
+&lt;h2&gt;Critical questions&lt;/h2&gt;
+&lt;p&gt;Most concerns about this deployment strategy fall into two categories:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;“Are you worried about bad local state or accidental deployments?”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Our deployment script includes basic safeguards and confirmation steps. Even if
+a developer’s local environment causes issues, any other team member can quickly
+deploy from their machine. (We’ve never needed this failsafe.)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;“If developers can deploy &lt;em&gt;whatever they want&lt;/em&gt;, won’t they be tempted to?”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;If you don’t trust your developers, why did you hire them?&lt;/p&gt;
+&lt;h2&gt;CD is &lt;em&gt;a&lt;/em&gt; tool, not &lt;em&gt;the&lt;/em&gt; tool&lt;/h2&gt;
+&lt;p&gt;In some situations, Continuous Deployment makes a lot of sense. But I would
+encourage you to consider whether it actually works well for &lt;em&gt;you&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;With proper safeguards, there’s no need for deployments to wait on remote test
+suites and builds. Leveraging local builds for production deployment can turn
+CI/CD (minus the CD) into a tool that enhances your process without constraining
+it.&lt;/p&gt;
+&lt;h2&gt;Postscript: Additional questions&lt;/h2&gt;
+&lt;p&gt;&lt;/p&gt;
+&lt;p&gt;Here are answers to common follow-up questions:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;“This would never work for us.”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Ok. (Also, that isn’t a question, sir.)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;“We do &lt;em&gt;true&lt;/em&gt; CI/CD. Every commit goes straight to the main branch, is tested
+and then immediately deployed. Is there a version of this that works in that
+scenario?”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Not really, though I would recommend a clear, documented way to roll back
+quickly without tests if your test suite is more than a couple of minutes long.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;“You are talking about an SPA. Would this work in a full stack app?”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The principle – removing deployment barriers – applies broadly. Even with
+server-side builds, you can create faster deployment triggers that don’t depend
+on complete CI test cycles.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;“How do you know if your deployment is about to overwrite someone else’s?”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;For large teams with frequent deployments, you &lt;em&gt;might&lt;/em&gt; need to enhance your CLI
+tool to have some awareness of other active deployments – not dissimilar from
+how you’d add these checks in your CI/CD pipeline.&lt;/p&gt;
+&lt;p&gt;But if you are like most teams, this isn’t a software problem – it is a process
+problem. On our team, developers announce deployments in a shared chat channel.
+No additional engineering required.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;“It seems arduous to trigger deployment manually when you’ve already merged
+the code.”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This depends on your deployment complexity and frequency. Our process takes a
+couple of minutes, and an individual developer averages less than one deployment
+per day.&lt;/p&gt;
+&lt;p&gt;For higher-frequency deployments, I’d suggest creating a solution that is good
+enough to trigger locally but is &lt;em&gt;also&lt;/em&gt; triggered in CI/CD, with a very easy way
+to turn automatic deployments off and on. You will miss out on the benefit of
+your developers having more confidence triggering things themselves, but you
+could still easily deploy changes on demand whenever necessary.&lt;/p&gt;</content:encoded></item></channel></rss>
